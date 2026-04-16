@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://telegram.org/js/telegram-widget.js"></script>
+    <link rel="stylesheet" href="style.css">
+    <title>Dashboard</title>
+</head>
+<body style="background-color: #fff; padding: 5%;">
+    <div id="user-profile">
+        <p style="color: #1c448e;">Hello, <span id="user-name">Guest</span>!</p>
+    </div>
+
+<script>
+  // Initialize Telegram WebApp
+  const tg = window.Telegram.WebApp;
+  tg.ready(); // Notifies Telegram the app is ready
+
+  // Fetch user data
+  const user = tg.initDataUnsafe?.user;
+
+  if (user) {
+    document.getElementById('user-name').innerText = user.first_name;
+    console.log("User ID:", user.id);
+    console.log("Username:", user.username);
+  }
+</script>
+
+<div>
+    <button class="details" style="  width: fit-content;
+    margin: 20% auto;
+    padding: 10px 20px;
+    font-size: 0.75em;
+    text-align: center;
+    background-color: #1c448e;
+    color: #fff;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;">
+        <p>Referrals</p>
+    </button>
+    <button class="details" style=" width: fit-content;
+    margin: 20% auto;
+    padding: 10px 20px;
+    font-size: 0.75em;
+    text-align: center;
+    background-color: #1c448e;
+    color: #fff;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;">
+        <p>Amount earned</p>
+    </button>
+</div>
+
+    <form class="form" action="Submit">
+        <span>Name</span> <br>
+        <div class="name-container" style="display: flex; gap: 10%">
+            <input class="name" type="text" name="First name" placeholder="First name">
+            <input class="name" type="text" name="Last name" placeholder="Last name"> <br><br>
+        </div>
+        <span>Phone Number</span>
+        <input type="text" name="Phone number" placeholder="Phone number">
+
+        <div style="margin: 0%;">
+            <a 
+            style="background-color: #1c448e; 
+            color: #fff; 
+            text-decoration: none;
+            margin: 5% 5%;" 
+            href="dash.html" type="button">
+                Submit
+            </a>
+        </div>
+    </form>
+
+</body>
+</html> 
